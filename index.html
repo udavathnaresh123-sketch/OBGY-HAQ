@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0E14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OBG HAQ">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>MBBS FINAL YEAR HAQ [1st EDITION] — OBSTETRICS &amp; GYNAECOLOGY</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
 :root {
  --paper-bg: #ffffff;
@@ -84,12 +87,12 @@
  body.l1-forest .major-heading, body.l1-forest .sub-heading, body.l1-forest .tier-heading, body.l1-forest .haq-cover-main, body.l1-forest .q-line { color: #DCECE4; }
  body.l1-forest .haq-cover-by { color: #86B39F; }
 
- body.l1-obsidian { background: #000000; }
+ body.l1-obsidian { background: #0B0E14; }
  body.l1-obsidian .utility-bar { background: rgba(12, 12, 15, 0.95); border-bottom-color: #24242b; color: #D4D4D8; }
  body.l1-obsidian .u-stats { color: #D4D4D8; }
  body.l1-obsidian .u-btn, body.l1-obsidian .u-select { background: #111114; color: #D4D4D8; border-color: #27272a; }
  body.l1-obsidian .u-btn.active { background: #7c3aed; border-color: #A78BFA; color: #ffffff; }
- body.l1-obsidian .haq-paper { background: #111114; color: #D4D4D8; box-shadow: 0 6px 28px rgba(0,0,0,0.8); }
+ body.l1-obsidian .haq-paper { background: #10141D; color: #D4D4D8; box-shadow: 0 6px 28px rgba(0,0,0,0.8); }
  body.l1-obsidian .major-heading, body.l1-obsidian .sub-heading, body.l1-obsidian .tier-heading, body.l1-obsidian .haq-cover-main, body.l1-obsidian .q-line { color: #D4D4D8; }
  body.l1-obsidian .haq-cover-by { color: #A1A1AA; }
 
@@ -506,14 +509,14 @@
 
  /* 5. STREAM STUDIO */
  .stream-studio {
- display: none; position: relative; width: 100%; height: 100vh; overflow: hidden; font-family: var(--font-ui);
+ display: none; position: relative; width: 100%; height: 100dvh; overflow: hidden; font-family: var(--font-ui);
  --karaoke-bg: #facc15; --karaoke-fg: #0b0f14; --karaoke-glow: rgba(250, 204, 21, 0.6);
  --kw-color: #38bdf8; --kw-bg: rgba(56, 189, 248, 0.14);
  --drug-color: #fb923c; --drug-bg: rgba(251, 146, 60, 0.16);
  }
  .stream-studio.active { display: block; }
  .stream-scroll-box {
- position: relative; z-index: 2; height: 100vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+ position: relative; z-index: 2; height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
  padding: 34vh 68px 44vh 22px; max-width: 860px; margin: 0 auto;
  }
  @media (max-width: 640px) { .stream-scroll-box { padding: 34vh 58px 44vh 14px; } }
@@ -741,9 +744,21 @@
 }
 .pic-tile-actions button.del-pic { color: #ef4444; }
 
-  </style>
+  
+ /* AUDIO PACK + LYRICS (offline prototype) */
+ .audio-pack{margin:14px 0;padding:14px;border-radius:16px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.35)}
+ .audio-pack-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:10px}
+ .audio-pack-badge{font-size:11px;padding:3px 9px;border-radius:999px;background:#14532d;color:#bbf7d0}
+ .audio-pack-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+ .lyrics-box{margin-top:12px;max-height:46dvh;overflow-y:auto;padding:18px 14px;border-radius:14px;background:#000;color:#4A4A4E;font-size:19px;line-height:1.55;font-weight:700;scroll-behavior:smooth}
+ .lyrics-line{padding:6px 4px;border-radius:8px;cursor:pointer;transition:color .25s}
+ .lyrics-line.past{color:#FFFFFF}
+ .lyrics-line.now{color:#FF4D6D;text-shadow:0 0 14px rgba(255,77,109,.55)}
+ .utility-bar{padding-top:env(safe-area-inset-top)}
+ .audio-dock{padding-bottom:env(safe-area-inset-bottom)}
+</style>
 </head>
-<body class="l1-paper">
+<body class="l1-obsidian">
 
   <div class="up-next-banner" id="upNextBanner">Up Next in Stream...</div>
 
@@ -761,7 +776,7 @@
         <select id="l1ThemeSelect" class="u-select" title="Select Study Theme"></select>
         <button type="button" class="u-btn default-star" id="l1DefaultThemeBtn" title="Save as default startup theme">Default</button>
         <button type="button" class="u-btn sync-btn" id="saveSelfHtmlBtn">Save HTML</button>
-        <button type="button" class="u-btn sync-btn" id="openSyncBtn">Sync</button>
+        <button type="button" class="u-btn sync-btn" id="openSyncBtn">Backup</button>
       </div>
     </div>
   </div>
@@ -946,6 +961,20 @@
               </div>
             </div>
 
+            
+            <div class="audio-pack" id="audioPack" style="display:none">
+              <div class="audio-pack-head">
+                <span id="audioPackTitle">Podcast Audio</span>
+                <span class="audio-pack-badge" id="audioPackBadge">Offline pack</span>
+              </div>
+              <div class="audio-pack-btns">
+                <button type="button" class="pill-btn primary" id="audioPodcastBtn">Podcast</button>
+                <button type="button" class="pill-btn" id="audioRevisionBtn">Revision</button>
+                <button type="button" class="pill-btn" id="audioDownloadBtn">Download for Offline</button>
+              </div>
+              <audio id="packAudio" controls preload="metadata" playsinline style="width:100%"></audio>
+              <div class="lyrics-box" id="lyricsBox"></div>
+            </div>
             <div class="recall-bar" id="recallBar">
               <span>Active Recall • Revealed: <strong id="recallStats">0 / 0</strong></span>
               <div style="display:flex;gap:6px;">
@@ -1047,30 +1076,17 @@
     <div class="sync-card">
       <div class="sync-header">
         <div class="sync-title-row">
-          <h3>Settings, Backup &amp; Sync</h3>
+          <h3>Settings &amp; Backup</h3>
           <button type="button" class="ios-icon-btn" id="closeSyncBtn" style="border-color:#d1d5db;color:#111827;">X</button>
         </div>
         <div class="sync-tabs">
-          <button type="button" class="sync-tab-btn active" data-stab="cloud">Firestore</button>
           <button type="button" class="sync-tab-btn" data-stab="audio">AI Key</button>
-          <button type="button" class="sync-tab-btn" data-stab="notes">Backup</button>
+          <button type="button" class="sync-tab-btn active" data-stab="notes">Backup</button>
           <button type="button" class="sync-tab-btn" data-stab="reset">Reset</button>
         </div>
       </div>
 
       <div class="sync-body">
-        <div class="sync-pane active" id="pane-cloud">
-          <div class="hub-card">
-            <div class="status-pill" id="fbStatusPill">Ready - Checking Google Sign-In...</div>
-            <h4>Firebase Firestore Sync</h4>
-            <p id="fbAuthDetail">All OBG notes and attached pictures sync under <code>haq_obg_users/{uid}</code>.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="pill-btn primary" id="demoFbSignBtn">Sign in with Google</button>
-              <button type="button" class="pill-btn" id="demoFbOutBtn" style="display:none;">Sign Out</button>
-              <button type="button" class="pill-btn" id="demoFbPushBtn">Push Local to Firestore</button>
-            </div>
-          </div>
-        </div>
 
         <div class="sync-pane" id="pane-audio">
           <div class="hub-card">
@@ -1084,7 +1100,7 @@
           </div>
         </div>
 
-        <div class="sync-pane" id="pane-notes">
+        <div class="sync-pane active" id="pane-notes">
           <div class="hub-card">
             <h4>Backup &amp; Restore (.json)</h4>
             <p>Export all your notes, confidence tags, and attached pictures as a JSON backup or restore them anytime.</p>
@@ -1101,7 +1117,7 @@
             <h4 style="color:#991b1b;">Bulk Delete Answers &amp; Pictures</h4>
             <select id="bulkDelChapterSelect" class="sync-input" style="margin-bottom:10px;"></select>
             <input type="text" id="wipeConfirmInput" class="sync-input" placeholder="Type DELETE to enable Wipe All">
-            <button type="button" class="pill-btn" id="bulkDelAllBtn" style="width:100%;background:#dc2626;border-color:#dc2626;color:#ffffff;">Wipe ALL Local &amp; Sync Data</button>
+            <button type="button" class="pill-btn" id="bulkDelAllBtn" style="width:100%;background:#dc2626;border-color:#dc2626;color:#ffffff;">Wipe ALL Local Data</button>
           </div>
         </div>
       </div>
@@ -4140,6 +4156,7 @@ const DEFAULT_COMPANION_SVG = "data:image/svg+xml;charset=utf-8," + encodeURICom
 const DRUG_REGEX = /\b(Oxytocin|Misoprostol|Ergometrine|Methergin|Magnesium sulfate|MgSO4|Labetalol|Nifedipine|Hydralazine|Methotrexate|Betamethasone|Dexamethasone|Iron sucrose|Ferrous sulfate|Tranexamic acid|Carboprost|Dinoprostone|Clomiphene|Letrozole|Cabergoline|Bromocriptine|Progesterone|Estrogen|Insulin|Metformin|Anti-D)\b/gi;
 const SIGN_REGEX = /\b(Bishop score|APGAR|HELLP|IUGR|IUFD|Spalding|Couvelaire|Pritchard|McAfee|FIGO|PALM-COEIN|AUB|PCOS|PID|VVF|GSI|NST|BPP|CTG|AFI|CRL|EDD|Naegele|Caput succedaneum|Cephalhematoma|Asynclitism|Bandl|DKA|PPH|APH|PROM)\b/gi;
 
+const SEED_CONTENT = {"obg-79": {"title": "Pre-eclampsia", "podcastScript": "Priya: Okay Bunny, welcome back to OBG revision. Today we are tackling the absolute giant LAQ: Hypertensive disorders in pregnancy and Pre-eclampsia. Sneha, start cheddama?\n\nSneha: Sure Priya! First, let's get the definition right. Hypertension in pregnancy is defined as blood pressure greater than or equal to 140/90 mmHg on two occasions at least 4 hours apart, or greater than or equal to 160/110 mmHg confirmed within minutes. Ante simple Bunny, BP two times 4 hours gap lo 140/90 paina unte adhi hypertension. Kani 160/110 daatithe wait cheyakkarledu, ventane confirm cheseyali!\n\nPriya: Next comes classification according to ISSHP and ACOG. Number one, Gestational Hypertension: new-onset hypertension after 20 weeks of gestation without proteinuria or end-organ dysfunction, normalizing by 12 weeks postpartum. Idi chala straightforward—20 weeks tharvatha BP vasthundi, protein ledu, organ damage ledu. Delivery ayina 12 weeks lo normal aipothundi.\n\nSneha: Number two, Pre-eclampsia and Eclampsia. Pre-eclampsia is new-onset hypertension after 20 weeks with proteinuria or end-organ dysfunction such as thrombocytopenia, renal insufficiency, impaired liver function, pulmonary edema, or cerebral and visual symptoms. Eclampsia is the occurrence of generalized tonic-clonic seizures in a woman with pre-eclampsia without other neurological causes. Gurthupettuko Bunny, protein lekapoyina organ damage unte adhi pre-eclampsia ne! Inka seizures vasthe eclampsia.\n\nPriya: Number three, Chronic Hypertension: hypertension present before pregnancy, diagnosed before 20 weeks, or persisting beyond 12 weeks postpartum. Number four, Chronic Hypertension with Superimposed Pre-eclampsia: pre-existing hypertension developing new-onset proteinuria, sudden worsening of BP, or end-organ damage after 20 weeks. Ante mundhe BP unna vaallaki 20 weeks tharvatha kothaga protein leda organ damage vasthe adhi superimposed!\n\nSneha: Now let's cover risk factors for pre-eclampsia. Obstetric factors include nulliparity, extremes of maternal age under 18 or over 35 years, previous or family history of pre-eclampsia, and interpregnancy interval over 10 years. Medical factors include chronic hypertension, diabetes, chronic kidney disease, autoimmune disorders like SLE and APLA, obesity, and thrombophilias. Pregnancy-specific factors are twins, hydatidiform mole, hydrops fetalis, and IVF. Chala easy Bunny—first pregnancy, age extremes, old medical issues, ledha twin/molar pregnancy unte risk ekkuva.\n\nPriya: Moving to clinical features! Non-severe pre-eclampsia is usually asymptomatic with BP 140/90 to under 160/110 mmHg, proteinuria, and mild pedal edema or weight gain. Severe features include persistent severe headache, visual disturbances like blurring or scotomata, epigastric or right upper quadrant pain, nausea, vomiting, oliguria under 500 mL per 24 hours, and dyspnea. Ante headache, kallu masaka baradam, kadupu pain vasthe red alert!\n\nSneha: On examination in severe cases, you see BP greater than or equal to 160/110 mmHg, brisk deep tendon reflexes with ankle clonus, generalized edema, pulmonary crackles, fundoscopic hemorrhages or cotton-wool spots, and fetal growth restriction. Aa epigastric pain enduku vasthundante stretching of Glisson's capsule valla—exam lo viva ki chala important Bunny!\n\nPriya: Investigations! For urine: dipstick, 24-hour urine protein greater than or equal to 300 mg, or spot protein-to-creatinine ratio greater than or equal to 0.3. For blood: CBC showing hemoconcentration and platelets under 100,000 per microliter; RFT showing creatinine over 1.1 mg/dL and elevated uric acid; LFT showing AST/ALT elevated twice the normal limit, bilirubin, and LDH; plus coagulation profile. Fetal assessment uses obstetric ultrasound, umbilical artery Doppler, NST, and BPP. Mothham mother organs mariyu baby well-being rendu check chesthunnam.\n\nSneha: Complications! Acute maternal complications are eclampsia, HELLP syndrome, abruptio placentae, pulmonary edema, AKI, DIC, stroke, hepatic rupture, retinal detachment, and death. Long-term risks are chronic hypertension, ischemic heart disease, stroke, and CKD. Fetal complications include FGR, oligohydramnios, preterm birth, birth asphyxia, and IUFD.\n\nPriya: Finally, management! Remember the core principle: delivery is the only definitive cure. For prevention in high-risk women, give low-dose aspirin 75 to 150 mg daily from 12 to 16 weeks until 36 weeks, plus calcium 1.5 to 2 grams daily.\n\nSneha: In pre-eclampsia without severe features: under 37 weeks, do expectant management with twice-weekly BP checks and weekly labs; at or after 37 weeks, plan delivery. In pre-eclampsia with severe features, stabilize immediately! Target BP is 140-150 over 90-100 mmHg using IV labetalol, oral nifedipine, or IV hydralazine.\n\nPriya: For seizure prophylaxis, give Magnesium Sulfate via the Pritchard regimen: loading dose 4 g IV slowly over 15 to 20 minutes plus 10 g IM, followed by 5 g IM every 4 hours for 24 hours after delivery or last seizure. Monitor toxicity with respiratory rate at least 16 per minute, urine output at least 30 mL per hour, and present patellar reflex. Antidote is 10 percent calcium gluconate 10 mL IV slowly.\n\nSneha: Under 34 weeks, give corticosteroids like betamethasone 12 mg IM two doses 24 hours apart for fetal lung maturity. Deliver at or after 34 weeks once stable; under 34 weeks, only expectantly manage in a tertiary center if mother and baby are completely stable!", "revisionScript": "Priya: Quick revision for Question 1 Bunny! Hypertension in pregnancy is BP greater than or equal to 140/90 mmHg on two occasions 4 hours apart. Idi 20 weeks mundhu unte Chronic HTN; 20 weeks tharvatha protein lekunda unte Gestational HTN; protein leda organ damage unte Pre-eclampsia; seizures vasthe Eclampsia.\n\nSneha: Risk factors gurthupettuko: nulliparity, age under 18 or over 35, previous pre-eclampsia, diabetes, CKD, SLE, obesity, twins, and molar pregnancy. Severe warning symptoms are severe headache, visual blurring, epigastric pain from Glisson's capsule stretch, and oliguria.\n\nPriya: Investigations include 24-hour urine protein greater than or equal to 300 mg, spot P:C ratio greater than or equal to 0.3, CBC platelets, LFT, RFT, LDH, coagulation profile, and Doppler/NST. Major complications are HELLP syndrome, abruptio placentae, pulmonary edema, stroke, and FGR.\n\nSneha: Management lo delivery is the only cure! Prevent with aspirin 75 to 150 mg from 12 to 16 weeks. Acute BP control with IV labetalol or oral nifedipine. Seizure prophylaxis: Pritchard MgSO4—4 g IV plus 10 g IM loading, then 5 g IM every 4 hours. Monitor RR, urine output, and knee jerk; antidote is 10 percent calcium gluconate. Give steroids under 34 weeks, and deliver at 37 weeks for mild or 34 weeks for severe!", "podcastAudio": "audio/q1-preeclampsia-podcast.mp3", "revisionAudio": "audio/q1-preeclampsia-revision.mp3"}, "obg-105": {"title": "Atonic PPH", "podcastScript": "Priya: Okay Bunny, next super high-yield emergency question: Management of atonic postpartum haemorrhage, or PPH. Sneha, first definition cheppu!\n\nSneha: Postpartum haemorrhage is defined as blood loss greater than or equal to 500 mL after vaginal delivery, or greater than or equal to 1000 mL after caesarean section, or any amount of blood loss causing hemodynamic instability. Ante easy Bunny, bleeding 500 mL vaginal delivery lo, 1000 mL C-section lo daatithe PPH. Kani patient BP padipoyi pulse perigithe, entha thakkuva bleeding aina adhi PPH ne! And uterine atony accounts for 70 to 80 percent of primary PPH.\n\nPriya: Management follows a simultaneous, step-wise team approach: call for help, resuscitate, medical, mechanical, and surgical! First comes immediate resuscitation in the golden hour. Call for help: senior obstetrician, anesthetist, nursing staff, and blood bank. Follow ABC: give high-flow oxygen at 10 to 15 liters per minute via mask and elevate the foot end.\n\nSneha: Secure two large-bore IV cannulae, 14G or 16G. Draw blood for CBC, coagulation profile, and cross-match 4 to 6 units of packed RBCs, activating the massive transfusion protocol in a 1:1:1 ratio of PRBC, FFP, and platelets if severe. Rapidly infuse warm crystalloids like Ringer's Lactate or normal saline up to 2 liters while awaiting blood. Pedda cannula pedithe fluids fast ga velthayi Bunny!\n\nPriya: Insert an indwelling Foley catheter to empty the bladder, because a full bladder prevents the uterus from contracting and also tracks hourly urine output. Simultaneously explore the genital tract to quickly rule out the other T's: retained placental bits for Tissue, cervical or vaginal tears for Trauma, and coagulopathy for Thrombin. Remember the 4 T's—Tone, Tissue, Trauma, Thrombin!\n\nSneha: Now mechanical and physical maneuvers! Start with vigorous external fundal uterine massage to stimulate contractions and expel clots. If bleeding continues, perform bimanual uterine compression: one hand in the vagina pushing the anterior fornix upward and the other abdominal hand compressing the posterior wall against it. As a temporizing measure, apply external aortic compression with a closed fist just above the umbilicus against the vertebral column to cut pelvic blood supply. Idi real life lo chala lives kapaduthundi!\n\nPriya: Next is medical management using uterotonics and antifibrinolytics. First-line drug is Oxytocin: 10 to 40 units in 500 to 1000 mL RL or NS as an IV infusion, or 10 units IM. Never give rapid IV bolus because it causes hypotension!\n\nSneha: Second essential drug is Tranexamic Acid: 1 gram IV slowly over 10 minutes, repeated after 30 minutes if bleeding persists. Gurthupettuko Bunny, WOMAN trial prakaram idhi delivery ayina 3 hours lopala isthe survival chala peruguthundi!\n\nPriya: Then we have second-line uterotonics. Methylergometrine 0.2 mg IM or slow IV, max 5 doses every 2 to 4 hours—strictly contraindicated in hypertension, pre-eclampsia, and heart disease! Next is Carboprost, which is PGF2-alpha, 250 micrograms IM every 15 to 90 minutes, max 8 doses—strictly contraindicated in bronchial asthma! And Misoprostol, PGE1, 600 to 1000 micrograms sublingual or per rectal, super useful in low-resource settings. Aa rendu contraindications exams lo Pakka adgutharu!\n\nSneha: If medical therapy fails, move to uterine tamponade! Insert a Bakri balloon, Shivkar's condom catheter, or Foley's catheter into the uterine cavity and inflate with 300 to 500 mL sterile saline to apply direct pressure on bleeding sinuses. Leave it for 12 to 24 hours with antibiotic cover and oxytocin infusion. Uterovaginal gauze packing is less preferred due to concealed bleeding risk.\n\nPriya: Finally, if bleeding persists despite tamponade, go for surgical management via stepwise devascularization. Step one: compression sutures like B-Lynch, Hayman, or Cho square sutures. Step two: systematic pelvic devascularization—bilateral uterine artery ligation (O'Leary stitch), bilateral ovarian artery ligation, and bilateral internal iliac artery ligation. Step three: uterine artery embolization only if the patient is hemodynamically stable. Step four: peripartum hysterectomy as the definitive, life-saving last resort!", "revisionScript": "Priya: Quick revision for Question 2 Bunny! PPH is blood loss greater than or equal to 500 mL after vaginal delivery, 1000 mL after LSCS, or any loss causing instability. Uterine atony is the most common cause.\n\nSneha: Step one: call for help, high-flow oxygen, foot-end elevation, two 14G or 16G IV lines, cross-match 4 to 6 units blood, warm crystalloids, Foley catheter to empty bladder, and rule out Tissue, Trauma, Thrombin.\n\nPriya: Step two: vigorous fundal massage, bimanual uterine compression, and external aortic compression as a bridge. Step three medical: Oxytocin 10 to 40 units IV infusion first line, Tranexamic acid 1 g IV within 3 hours, Methylergometrine 0.2 mg IM avoiding hypertension, Carboprost 250 mcg IM avoiding asthma, and Misoprostol 600 to 1000 mcg sublingual or rectal.\n\nSneha: Step four: uterine balloon tamponade with Bakri or condom catheter inflated with 300 to 500 mL saline for 12 to 24 hours. Step five surgical: B-Lynch compression suture, bilateral uterine, ovarian, and internal iliac artery ligation, embolization if stable, and peripartum hysterectomy as the life-saving last resort!", "podcastAudio": "audio/q2-atonic-pph-podcast.mp3", "revisionAudio": "audio/q2-atonic-pph-revision.mp3"}, "obg-52": {"title": "Ectopic Pregnancy", "podcastScript": "Priya: Last question for this batch Bunny: Ectopic pregnancy and management of ruptured ectopic! Sneha, start with the definition.\n\nSneha: Ectopic pregnancy is the implantation of a fertilized ovum, or blastocyst, outside the normal endometrial lining of the uterine cavity. Ante baby uterus lopala kakunda bayata ekkadaina implant aithe adhi ectopic pregnancy!\n\nPriya: Now types by site! Tubal ectopic is the most common, accounting for 95 to 97 percent. Within the tube: ampullary is 70 percent and is the most common site overall; isthmic is 12 percent and ruptures earliest because of its narrowest lumen; fimbrial is 11 percent; and interstitial or cornual is 2 to 3 percent, rupturing latest with the most severe hemorrhage. Extra-tubal sites account for 3 to 5 percent: ovarian (diagnosed by Spiegelberg criteria), cervical (Rubin's criteria), abdominal, caesarean scar ectopic, and heterotopic pregnancy where an intrauterine and ectopic coexist.\n\nSneha: Causes and predisposing factors! The main cause is tubal damage or scarring from prior PID like Chlamydia or gonorrhea, genital TB, previous ectopic pregnancy (which carries the highest recurrence risk), tubal surgery or sterilization failure, and endometriosis. Other factors are altered tubal motility from smoking or progesterone-only contraceptives like the minipill or LNG-IUD, mechanical compression by fibroids or cysts, and assisted reproduction like IVF.\n\nPriya: Now clinical features of ruptured ectopic! The classic triad is amenorrhea, abdominal pain, and vaginal bleeding, seen in about 50 percent of cases. Symptoms include short amenorrhea of 6 to 8 weeks, sudden sharp tearing lower abdominal pain, referred shoulder-tip pain from diaphragmatic irritation called Danforth's sign, scanty dark brown prune-juice vaginal bleeding, and syncope or fainting from internal blood loss.\n\nSneha: On examination, the patient shows hemodynamic instability and shock: marked pallor out of proportion to visible bleeding, tachycardia, hypotension, cold clammy extremities, and air hunger. Abdominal exam shows distension, tenderness, guarding, shifting dullness, and rarely Cullen's sign—bluish discoloration around the umbilicus. On gentle per vaginal exam—be super careful not to re-rupture—there is severe cervical motion tenderness, a boggy full Pouch of Douglas due to hemoperitoneum, and a tender adnexal mass.\n\nPriya: How do we diagnose it? Urine pregnancy test is positive. Serum beta-hCG is elevated and shows plateauing or a slow rise under 53 percent in 48 hours instead of doubling. Transvaginal ultrasound is the gold standard: it shows an empty uterine cavity when serum beta-hCG is above the discriminatory zone of 1500 to 2000 mIU per mL, an adnexal mass with the ring of fire sign on color Doppler, and free echogenic fluid in the Pouch of Douglas or Morison's pouch. Culdocentesis aspirating non-clotting dark blood confirms hemoperitoneum when USG is unavailable. Always check CBC, blood group, and Rh status!\n\nSneha: Finally, management of ruptured ectopic! Remember Bunny, this is a life-threatening surgical emergency. Step one is immediate resuscitation simultaneous with OR prep: oxygen, two 14G or 16G IV lines, rapid crystalloids, emergency cross-match and blood transfusion, and Foley catheterization. Do not wait for Hb reports or ultrasound if the patient is in shock with clear clinical signs!\n\nPriya: Step two is definitive surgical management. Laparotomy is preferred if the patient is hemodynamically unstable because it gives faster access to stop bleeding; laparoscopy is preferred if stable. Salpingectomy, or removal of the affected tube, is the treatment of choice for a ruptured or severely damaged tube. Salpingostomy is reserved only for unruptured ectopics or when the opposite tube is damaged and fertility preservation is critical. Always achieve complete hemostasis and do peritoneal lavage.\n\nSneha: Post-operative care: continue resuscitation and antibiotics, give Anti-D immunoglobulin 50 to 300 mcg IM to all Rh-negative women within 72 hours, and counsel for an early TVS at 5 to 6 weeks in the next pregnancy because recurrence risk is 10 to 15 percent!", "revisionScript": "Priya: Quick revision for Question 3 Bunny! Ectopic pregnancy is implantation outside the uterine endometrial cavity. Tubal is 95 to 97 percent: ampullary is most common at 70 percent, isthmic ruptures earliest, interstitial ruptures latest with heaviest bleeding.\n\nSneha: Main risk factors are PID, genital TB, previous ectopic, tubal surgery, smoking, and progesterone-only contraceptives. Classic triad: 6 to 8 weeks amenorrhea, sudden tearing abdominal pain, and scanty dark brown vaginal bleeding. Look for Danforth's shoulder-tip pain, pallor out of proportion to bleeding, cervical motion tenderness, and boggy POD.\n\nPriya: Diagnosis: positive UPT, slow-rising beta-hCG under 53 percent in 48 hours, and TVS gold standard showing empty uterus above discriminatory zone 1500 to 2000 mIU per mL, ring of fire adnexal mass, and free fluid in POD.\n\nSneha: Ruptured ectopic is a surgical emergency! Resuscitate immediately with two large IV lines, fluids, and blood without waiting for reports. Do laparotomy if unstable or laparoscopy if stable. Salpingectomy is the treatment of choice for ruptured tube. Give Anti-D to Rh-negative women within 72 hours, and advise early TVS in the next pregnancy!", "podcastAudio": "audio/q3-ectopic-pregnancy-podcast.mp3", "revisionAudio": "audio/q3-ectopic-pregnancy-revision.mp3"}};
 const LS_STATE = "haq_obg_combined_state";
 const LS_PREFS = "haq_obg_combined_prefs";
 const LS_IMGS = "haq_obg_combined_imgs";
@@ -4147,8 +4164,8 @@ const LS_IMGS = "haq_obg_combined_imgs";
 let stateMap = {};
 let imgMap = {};
 let prefs = {
-  theme: "paper",
-  defaultTheme: "paper",
+  theme: "obsidian",
+  defaultTheme: "obsidian",
   streamTheme: "st-amber",
   streamEffect: "typewriter",
   typingSpeed: 1.0,
@@ -4195,7 +4212,6 @@ let fallbackWordTimer = null;
 let speechStartWordIdx = 0;
 let speechOffsetChar = 0;
 
-let fbAuth = null, fbDb = null, fbUser = null, fbUnsub = null, fbSyncTimer = null;
 
 function showToast(msg) {
   const t = document.getElementById("toast");
@@ -4233,6 +4249,15 @@ function stripMd(s) {
     .replace(/\*(.+?)\*/g, "$1")
     .replace(/^#{1,3}\s+/gm, "")
     .replace(/\*+/g, "")
+    .replace(/->|→/g, " leads to ")
+    .replace(/\bC\/F\b/g, "clinical features")
+    .replace(/\bD\/D\b/g, "differential diagnosis")
+    .replace(/\bMx\b/g, "management")
+    .replace(/\bRx\b/g, "treatment")
+    .replace(/\bH\/O\b/g, "history of")
+    .replace(/\bK\/C\/O\b/g, "known case of")
+    .replace(/\bb\/w\b/g, "between")
+    .replace(/\bw\.r\.t\.?\b/g, "with respect to")
     .trim();
 }
 
@@ -4248,19 +4273,17 @@ function loadAll() {
     stateMap = {};
     imgMap = {};
   }
-  prefs.theme = prefs.defaultTheme || "paper";
+  prefs.theme = prefs.defaultTheme || "obsidian";
 }
 
 function saveState() {
   try { localStorage.setItem(LS_STATE, JSON.stringify(stateMap)); } catch (e) {}
-  scheduleCloudSync();
 }
 
 function saveImgs() {
   try {
     localStorage.setItem(LS_IMGS, JSON.stringify(imgMap));
-    scheduleCloudSync();
-  } catch (e) {
+    } catch (e) {
     showToast("Storage full: try smaller/compressed images");
   }
 }
@@ -4269,11 +4292,6 @@ function savePrefs() {
   try { localStorage.setItem(LS_PREFS, JSON.stringify(prefs)); } catch (e) {}
 }
 
-function scheduleCloudSync() {
-  if (!fbDb || !fbUser) return;
-  clearTimeout(fbSyncTimer);
-  fbSyncTimer = setTimeout(() => { pushToFirestore(true); }, 800);
-}
 
 function formatRichInlineToHtml(rawLine) {
   const cleanLine = decodeHtmlEntities(String(rawLine || ""));
@@ -4782,9 +4800,10 @@ searchClr.addEventListener("click", () => { searchQuery = ""; searchInp.value = 
 
 function getActiveNoteText(qid) {
   const st = stateMap[qid] || {};
-  if (currentNoteTab === "crisp") return st.crisp || "";
-  if (currentNoteTab === "revision") return st.revision || "";
-  return st.text || "";
+  const seed = SEED_CONTENT[qid];
+  if (currentNoteTab === "crisp") return st.crisp || (seed ? seed.revisionScript : "");
+  if (currentNoteTab === "revision") return st.revision || (seed ? seed.revisionScript : "");
+  return st.text || (seed ? seed.podcastScript : "");
 }
 function setActiveNoteText(qid, val) {
   if (!stateMap[qid]) stateMap[qid] = { text: "", crisp: "", revision: "", done: false, importedAt: Date.now(), updatedAt: Date.now() };
@@ -4939,6 +4958,7 @@ function renderClassicContent() {
     }
   }
   renderAttachedPictures(q.id);
+  renderAudioPanel(q);
 }
 
 function buildStreamDom(q) {
@@ -5014,7 +5034,10 @@ function loadVoices() {
   if (!("speechSynthesis" in window)) return;
   const all = window.speechSynthesis.getVoices() || [];
   const eng = all.filter(v => /^en/i.test(v.lang));
-  availableVoices = eng.length ? eng : all;
+  availableVoices = (eng.length ? eng : all).slice().sort((a,b) => {
+    const score = v => (/natural|neural|enhanced|premium/i.test(v.name) ? 0 : 1) + (/en[-_]IN/i.test(v.lang) ? 0 : 2);
+    return score(a) - score(b);
+  });
   document.getElementById("ttsVoiceSelect").innerHTML = '<option value="">Default Device Voice</option>' +
     availableVoices.map(v => '<option value="' + escapeHtml(v.voiceURI) + '">' + escapeHtml(v.name) + ' (' + escapeHtml(v.lang) + ')</option>').join("");
   if (prefs.ttsVoiceURI) document.getElementById("ttsVoiceSelect").value = prefs.ttsVoiceURI;
@@ -5466,8 +5489,15 @@ document.getElementById("aiGenOpenBtn").addEventListener("click", async () => {
   } catch (e) { showToast("AI request failed"); }
 });
 
-if (window.pdfjsLib) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+function loadPdfJs() {
+  return new Promise((resolve, reject) => {
+    if (window.pdfjsLib) { resolve(window.pdfjsLib); return; }
+    const sc = document.createElement("script");
+    sc.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    sc.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; resolve(pdfjsLib); };
+    sc.onerror = reject;
+    document.head.appendChild(sc);
+  });
 }
 document.getElementById("pdfUploadMenuBtn").addEventListener("click", () => { closeAllPopovers(); document.getElementById("pdfFileInput").click(); });
 document.getElementById("pdfFileInput").addEventListener("change", async (e) => {
@@ -5475,7 +5505,7 @@ document.getElementById("pdfFileInput").addEventListener("change", async (e) => 
   const qid = HAQS[currentIdx].id;
   showToast("Importing file...");
   try {
-    if (window.pdfjsLib && f.name.toLowerCase().endsWith(".pdf")) {
+    if (f.name.toLowerCase().endsWith(".pdf")) { await loadPdfJs();
       const buf = await f.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
       const maxP = Math.min(pdf.numPages, 6);
@@ -5576,150 +5606,6 @@ document.querySelectorAll(".sync-tab-btn").forEach(btn => {
 document.getElementById("bulkDelChapterSelect").innerHTML = Array.from(new Set(HAQS.map(q => q.chapter))).map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("");
 document.getElementById("saveLlmBtn").addEventListener("click", () => { prefs.llmProvider = document.getElementById("llmProviderSelect").value; prefs.llmKey = document.getElementById("llmApiKeyInput").value.trim(); savePrefs(); showToast("LLM API settings saved!"); });
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBdhrePjZtuckphkytAp5rQvOOnj735cBo",
-  authDomain: "haq-html-project-687e4.firebaseapp.com",
-  projectId: "haq-html-project-687e4",
-  storageBucket: "haq-html-project-687e4.firebasestorage.app",
-  messagingSenderId: "124694205418",
-  appId: "1:124694205418:web:be20685c3c8e231dc69893",
-  measurementId: "G-EGDQ93R2WT"
-};
-
-function updateFbUi() {
-  const pill = document.getElementById("fbStatusPill");
-  const detail = document.getElementById("fbAuthDetail");
-  const outBtn = document.getElementById("demoFbOutBtn");
-  const signBtn = document.getElementById("demoFbSignBtn");
-  if (!pill || !detail || !outBtn || !signBtn) return;
-  if (!fbAuth) {
-    pill.textContent = "Offline - Firebase SDK unavailable";
-    detail.textContent = "Local storage and JSON backup/import still work.";
-    outBtn.style.display = "none";
-    return;
-  }
-  if (fbUser) {
-    pill.textContent = "Connected: " + (fbUser.email || fbUser.uid);
-    detail.textContent = "Firestore sync active on haq_obg_users/" + fbUser.uid;
-    signBtn.style.display = "none";
-    outBtn.style.display = "inline-block";
-  } else {
-    pill.textContent = "Sign in with Google to sync Firestore";
-    detail.textContent = "All OBG notes and attached pictures sync under haq_obg_users/{uid}.";
-    signBtn.style.display = "inline-block";
-    outBtn.style.display = "none";
-  }
-}
-
-async function pullFromFirestore() {
-  if (!fbDb || !fbUser) return;
-  try {
-    const snap = await fbDb.collection("haq_obg_users").doc(fbUser.uid).get();
-    if (snap.exists) {
-      const d = snap.data() || {};
-      let pushedLocal = false;
-      if (d.state) {
-        for (const k of Object.keys(d.state)) {
-          const inc = d.state[k], cur = stateMap[k];
-          if (!cur || (inc.updatedAt || 0) > (cur.updatedAt || 0)) stateMap[k] = inc;
-          else if (cur && (cur.updatedAt || 0) > (inc.updatedAt || 0)) pushedLocal = true;
-        }
-        try { localStorage.setItem(LS_STATE, JSON.stringify(stateMap)); } catch (e) {}
-      }
-      if (d.images) {
-        for (const k of Object.keys(d.images)) {
-          if (!imgMap[k] || (d.images[k] || []).length > imgMap[k].length) imgMap[k] = d.images[k];
-        }
-        try { localStorage.setItem(LS_IMGS, JSON.stringify(imgMap)); } catch (e) {}
-      }
-      renderSheet();
-      if (currentIdx >= 0) renderClassicContent();
-      if (pushedLocal) await pushToFirestore(true);
-      else showToast("Synced from Firestore!");
-    } else {
-      await pushToFirestore(true);
-    }
-  } catch (e) {
-    showToast("Firestore pull error: " + (e && e.message ? e.message : "Check rules"));
-  }
-}
-
-async function pushToFirestore(silent) {
-  if (!fbDb || !fbUser) { if (!silent) showToast("Sign in with Google first"); return; }
-  try {
-    await fbDb.collection("haq_obg_users").doc(fbUser.uid).set({
-      state: stateMap,
-      images: imgMap,
-      updatedAt: Date.now()
-    }, { merge: true });
-    if (!silent) showToast("Saved to Firestore!");
-  } catch (e) {
-    if (!silent) showToast("Firestore save error: " + (e && e.message ? e.message : "Check rules"));
-  }
-}
-
-try {
-  if (window.firebase && firebaseConfig.apiKey) {
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    fbAuth = firebase.auth();
-    fbDb = firebase.firestore();
-    fbAuth.getRedirectResult().catch(() => {});
-    fbAuth.onAuthStateChanged(async (u) => {
-      fbUser = u || null;
-      updateFbUi();
-      if (fbUnsub) { fbUnsub(); fbUnsub = null; }
-      if (fbUser) {
-        await pullFromFirestore();
-        fbUnsub = fbDb.collection("haq_obg_users").doc(fbUser.uid).onSnapshot((doc) => {
-          if (!doc.exists || doc.metadata.hasPendingWrites) return;
-          const d = doc.data() || {};
-          let changed = false;
-          if (d.state) {
-            for (const k of Object.keys(d.state)) {
-              const inc = d.state[k], cur = stateMap[k];
-              if (!cur || (inc.updatedAt || 0) > (cur.updatedAt || 0)) { stateMap[k] = inc; changed = true; }
-            }
-            if (changed) { try { localStorage.setItem(LS_STATE, JSON.stringify(stateMap)); } catch (e) {} }
-          }
-          if (d.images) {
-            for (const k of Object.keys(d.images)) {
-              if (!imgMap[k] || (d.images[k] || []).length > imgMap[k].length) { imgMap[k] = d.images[k]; changed = true; }
-            }
-            if (changed) { try { localStorage.setItem(LS_IMGS, JSON.stringify(imgMap)); } catch (e) {} }
-          }
-          if (changed) { renderSheet(); if (currentIdx >= 0) renderClassicContent(); }
-        });
-      }
-    });
-  } else {
-    updateFbUi();
-  }
-} catch (e) {
-  updateFbUi();
-}
-
-document.getElementById("demoFbSignBtn").addEventListener("click", async () => {
-  if (!fbAuth) { showToast("Firebase Auth unavailable"); return; }
-  const provider = new firebase.auth.GoogleAuthProvider();
-  try {
-    await fbAuth.signInWithPopup(provider);
-  } catch (err) {
-    if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
-      await fbAuth.signInWithRedirect(provider);
-    } else {
-      showToast("Sign-in error: " + (err && err.message ? err.message : "Check Authorized Domains"));
-    }
-  }
-});
-
-document.getElementById("demoFbOutBtn").addEventListener("click", async () => {
-  if (!fbAuth) return;
-  await fbAuth.signOut();
-  showToast("Signed out");
-});
-
-document.getElementById("demoFbPushBtn").addEventListener("click", () => pushToFirestore(false));
-
 document.getElementById("saveSelfHtmlBtn").addEventListener("click", () => {
   const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" });
   const a = document.createElement("a");
@@ -5764,11 +5650,65 @@ document.getElementById("bulkDelAllBtn").addEventListener("click", () => {
   if (document.getElementById("wipeConfirmInput").value.trim() !== "DELETE") { showToast('Type "DELETE" first'); return; }
   stateMap = {}; imgMap = {}; saveState(); saveImgs(); renderSheet();
   document.getElementById("wipeConfirmInput").value = "";
-  showToast("Wiped local & Firestore data");
+  showToast("Wiped local data");
 });
 
 document.getElementById("closeLightboxBtn").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
 document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") e.target.classList.remove("open"); });
+
+// ===== AUDIO PACK (podcast + revision MP3, script lyrics) =====
+let packKind = "podcast";
+function packLines(script) {
+  return String(script || "").split(/\n+/).map(x => x.trim()).filter(Boolean);
+}
+function renderAudioPanel(q) {
+  const pack = document.getElementById("audioPack");
+  const seed = SEED_CONTENT[q.id];
+  if (!seed) { pack.style.display = "none"; const a=document.getElementById("packAudio"); a.pause(); a.removeAttribute("src"); return; }
+  pack.style.display = "block";
+  document.getElementById("audioPackTitle").textContent = seed.title + " — " + (packKind === "podcast" ? "Podcast" : "Revision");
+  document.getElementById("audioPodcastBtn").classList.toggle("primary", packKind === "podcast");
+  document.getElementById("audioRevisionBtn").classList.toggle("primary", packKind === "revision");
+  const audio = document.getElementById("packAudio");
+  const src = packKind === "podcast" ? seed.podcastAudio : seed.revisionAudio;
+  if (audio.dataset.src !== src) { audio.dataset.src = src; audio.src = src; }
+  const lines = packLines(packKind === "podcast" ? seed.podcastScript : seed.revisionScript);
+  const box = document.getElementById("lyricsBox");
+  box.innerHTML = lines.map((l,i) => '<div class="lyrics-line" data-li="' + i + '">' + escapeHtml(l) + '</div>').join("");
+  const totalChars = lines.reduce((a,l) => a + l.length, 0) || 1;
+  let acc = 0;
+  const starts = lines.map(l => { const v = acc / totalChars; acc += l.length; return v; });
+  box.querySelectorAll(".lyrics-line").forEach((el,i) => {
+    el.addEventListener("click", () => { if (audio.duration) { audio.currentTime = starts[i] * audio.duration; audio.play(); } });
+  });
+  audio.ontimeupdate = () => {
+    if (!audio.duration) return;
+    const frac = audio.currentTime / audio.duration;
+    let now = 0;
+    starts.forEach((st,i) => { if (frac >= st) now = i; });
+    box.querySelectorAll(".lyrics-line").forEach((el,i) => {
+      el.classList.toggle("now", i === now);
+      el.classList.toggle("past", i < now);
+      if (i === now && !audio.paused) el.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+  };
+}
+document.getElementById("audioPodcastBtn").addEventListener("click", () => { packKind = "podcast"; if (currentIdx >= 0) renderAudioPanel(HAQS[currentIdx]); });
+document.getElementById("audioRevisionBtn").addEventListener("click", () => { packKind = "revision"; if (currentIdx >= 0) renderAudioPanel(HAQS[currentIdx]); });
+document.getElementById("audioDownloadBtn").addEventListener("click", async () => {
+  const files = [];
+  Object.values(SEED_CONTENT).forEach(sd => { files.push(sd.podcastAudio, sd.revisionAudio); });
+  try {
+    const cache = await caches.open("obg-haq-audio-v1");
+    let ok = 0;
+    for (const f of files) { try { await cache.add(f); ok++; } catch (e) {} }
+    showToast("Offline pack: " + ok + "/" + files.length + " audios saved");
+    document.getElementById("audioPackBadge").textContent = ok + "/" + files.length + " offline";
+  } catch (e) { showToast("Offline download not supported here"); }
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 
 loadAll();
 initThemeAndEffectControls();
